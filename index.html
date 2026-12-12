@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07172d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sai Olampiya">
+  <meta name="description" content="Sai Olampiya 2026 — Campus Championship Tracker for Sri Sairam College of Engineering inter-department sports, Athletics results and live leaderboard.">
+  <title>Sai Olampiya 2026 | Campus Championship Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">🏆</span><div>Campus<small>CHAMPIONSHIP TRACKER</small></div></div>
+    <nav>
+      <a href="#overview" class="nav-link active" data-view="overview">⌂ <span>Overview</span></a>
+      <a href="#departments" class="nav-link" data-view="departments">▦ <span>Departments</span></a>
+      <a href="#sports" class="nav-link" data-view="sports">⚽ <span>Sports &amp; Events</span></a>
+      <a href="#results" class="nav-link" data-view="results">▤ <span>Results</span></a>
+      <a href="#leaderboard" class="nav-link" data-view="leaderboard">♛ <span>Leaderboard</span></a>
+      <a href="#notifications" class="nav-link" data-view="notifications">🔔 <span>Notifications</span> <span class="nav-badge" id="notifCountBadge" hidden>0</span></a>
+      <a href="#admin" class="nav-link" data-view="admin" id="adminNavLink" hidden>⚙ <span>Admin Dashboard</span></a>
+    </nav>
+    <div class="division-sidebar-switch" role="group" aria-label="Championship Division">
+      <button type="button" class="div-switch-btn active" data-division="men">👨 Men</button>
+      <button type="button" class="div-switch-btn" data-division="women">👩 Women</button>
+    </div>
+    <div class="season-card"><span class="live-dot"></span><b id="sidebarDivisionTitle">Sai Olampiya 2026 · Men</b><small>Championship in progress</small></div>
+    <div class="sidebar-footer">INTER-DEPARTMENT SPORTS</div>
+  </aside>
+  <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">SRI SAIRAM COLLEGE OF ENGINEERING · <span id="topbarDivisionLabel">MEN'S DIVISION</span></p><h1 id="pageTitle">Overview</h1></div><div class="topbar-right"><div class="topbar-division-switch" role="group" aria-label="Championship Division"><button type="button" class="div-switch-btn active" data-division="men">👨 Men</button><button type="button" class="div-switch-btn" data-division="women">👩 Women</button></div><span class="season-pill"><span class="live-dot"></span> SAI OLAMPIYA <span class="sai-year-text">2026</span></span><button class="topbar-notif-btn" id="topbarNotifBtn" type="button" title="Notification Centre" aria-label="Open Notification Centre">🔔 <span id="topbarNotifBadge" class="notif-dot-badge" hidden>0</span></button><button class="secondary-btn sync-cloud-btn" id="syncCloudBtn" type="button" title="Refresh live scores from cloud">↻ Sync</button><button class="install-app-btn" id="installAppBtn" type="button" hidden>📲 Install App</button><span class="role-indicator" id="roleIndicator">Student View</span><button class="admin-login-btn" id="adminLoginBtn" type="button">Admin Login</button><button class="secondary-btn logout-btn" id="logoutBtn" type="button" hidden>Logout</button></div></header>
+    <section id="overviewView" class="view active-view">
+      <div class="hero">
+        <svg class="hero-stadium-bg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#07172d" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="beamR" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#07172d" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="stageFloor" cx="78%" cy="55%" r="42%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
+              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#07172d" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Stadium floodlight beams -->
+          <polygon points="160,0 250,0 760,360 440,360" fill="url(#beamL)"/>
+          <polygon points="1030,0 1120,0 720,360 520,360" fill="url(#beamR)"/>
+          <rect width="1200" height="360" fill="url(#stageFloor)"/>
+          <!-- Stadium tier arcs & track lines -->
+          <path d="M0 305 Q600 248 1200 305 V360 H0 Z" fill="#041022" opacity="0.58"/>
+          <path d="M0 325 Q600 278 1200 325" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.25" fill="none"/>
+          <path d="M0 342 Q600 300 1200 342" stroke="#facc15" stroke-width="1.5" stroke-opacity="0.25" fill="none"/>
+          <!-- Ambient stadium stars / confetti -->
+          <g fill="#fde68a" opacity="0.55">
+            <circle cx="560" cy="64" r="2.2"/><circle cx="640" cy="118" r="1.8"/><circle cx="725" cy="48" r="2.5"/>
+            <circle cx="820" cy="84" r="1.8"/><circle cx="1095" cy="72" r="2.4"/><circle cx="1140" cy="148" r="2"/>
+            <circle cx="965" cy="42" r="1.8"/><circle cx="780" cy="285" r="2.2"/><circle cx="1060" cy="272" r="2.2"/>
+          </g>
+        </svg>
+        <div class="hero-copy">
+          <p class="eyebrow light">SAI OLAMPIYA <span class="sai-year-text">2026</span> · ANNUAL SPORTS FEST</p>
+          <h2>Sai Olampiya <span class="sai-year-text hero-year-accent">2026</span>.<br><em>Where Champions Rise Together.</em></h2>
+          <p>Where every sprint sparks glory, every six shakes the stands, and eight departments battle with pure heart—to lift the Sai Olampiya <span class="sai-year-text">2026</span> Overall Trophy.</p>
+          <div class="hero-cta-row">
+            <button class="primary-btn" data-go="sports">Explore Sports <span>→</span></button>
+            <button class="hero-ghost-btn" id="heroPastChampionsBtn" type="button">🏆 Past Champions (2023+) ▾</button>
+          </div>
+        </div>
+        <div class="hero-trophy-stage" aria-hidden="true">
+          <div class="hero-trophy-aura"></div>
+          <svg class="hero-trophy-svg" viewBox="0 0 280 280">
+            <defs>
+              <linearGradient id="goldCup" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4b8"/>
+                <stop offset="28%" stop-color="#ffd55a"/>
+                <stop offset="65%" stop-color="#e5a01d"/>
+                <stop offset="100%" stop-color="#9e6208"/>
+              </linearGradient>
+              <linearGradient id="goldHighlight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#ffd55a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b8760b"/>
+                <stop offset="35%" stop-color="#ffe999"/>
+                <stop offset="70%" stop-color="#f3b733"/>
+                <stop offset="100%" stop-color="#9a6006"/>
+              </linearGradient>
+              <linearGradient id="baseWood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b1f2b"/>
+                <stop offset="50%" stop-color="#22101a"/>
+                <stop offset="100%" stop-color="#13080f"/>
+              </linearGradient>
+              <radialGradient id="trophyGlow" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#ffd55a" stop-opacity="0.48"/>
+                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#081a32" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="140" cy="126" r="125" fill="url(#trophyGlow)"/>
+            <!-- Laurel wreath behind cup -->
+            <g fill="none" stroke="#f6c75c" stroke-width="2.4" stroke-linecap="round" opacity="0.78">
+              <path d="M84 176 Q46 135 58 76"/>
+              <path d="M196 176 Q234 135 222 76"/>
+            </g>
+            <g fill="#ffd55a" opacity="0.82">
+              <ellipse cx="56" cy="138" rx="9" ry="4" transform="rotate(-35 56 138)"/>
+              <ellipse cx="52" cy="116" rx="9" ry="4" transform="rotate(-18 52 116)"/>
+              <ellipse cx="54" cy="94" rx="9" ry="4" transform="rotate(8 54 94)"/>
+              <ellipse cx="64" cy="158" rx="9" ry="4" transform="rotate(-50 64 158)"/>
+              <ellipse cx="224" cy="138" rx="9" ry="4" transform="rotate(35 224 138)"/>
+              <ellipse cx="228" cy="116" rx="9" ry="4" transform="rotate(18 228 116)"/>
+              <ellipse cx="226" cy="94" rx="9" ry="4" transform="rotate(-8 226 94)"/>
+              <ellipse cx="216" cy="158" rx="9" ry="4" transform="rotate(50 216 158)"/>
+            </g>
+            <!-- Victory star finial -->
+            <polygon points="140,18 145,32 160,32 148,40 152,54 140,45 128,54 132,40 120,32 135,32" fill="#ffe98f" stroke="#c9850c" stroke-width="1.4"/>
+            <!-- Sculpted twin handles -->
+            <path d="M90 66 C58 64, 52 114, 88 122 C74 114, 74 78, 92 78 Z" fill="url(#goldCup)" stroke="#9e6208" stroke-width="1.5"/>
+            <path d="M190 66 C222 64, 228 114, 192 122 C206 114, 206 78, 188 78 Z" fill="url(#goldCup)" stroke="#9e6208" stroke-width="1.5"/>
+            <!-- Trophy top rim -->
+            <ellipse cx="140" cy="60" rx="54" ry="10" fill="url(#goldRim)" stroke="#9e6208" stroke-width="1.4"/>
+            <!-- Main trophy cup -->
+            <path d="M86 60 C86 118, 108 152, 140 158 C172 152, 194 118, 194 60 Z" fill="url(#goldCup)" stroke="#9e6208" stroke-width="1.5"/>
+            <path d="M96 66 C98 112, 114 140, 128 149 C120 130, 114 96, 114 66 Z" fill="url(#goldHighlight)"/>
+            <!-- Center championship crest -->
+            <circle cx="140" cy="102" r="18" fill="#10294b" stroke="#ffe588" stroke-width="2.5"/>
+            <polygon points="140,89 143.6,96.5 151.8,97.6 145.9,103.3 147.3,111.5 140,107.6 132.7,111.5 134.1,103.3 128.2,97.6 136.4,96.5" fill="#ffd55a"/>
+            <!-- Stem & collar -->
+            <rect x="129" y="156" width="22" height="28" rx="4" fill="url(#goldRim)" stroke="#8a5406" stroke-width="1.4"/>
+            <ellipse cx="140" cy="170" rx="18" ry="6" fill="url(#goldRim)" stroke="#8a5406" stroke-width="1.2"/>
+            <path d="M112 194 C112 183, 168 183, 168 194 Z" fill="url(#goldCup)" stroke="#8a5406" stroke-width="1.4"/>
+            <!-- Tiered pedestal -->
+            <rect x="94" y="194" width="92" height="14" rx="4" fill="url(#goldRim)" stroke="#8a5406" stroke-width="1.3"/>
+            <path d="M84 208 H196 L204 244 H76 Z" fill="url(#baseWood)" stroke="#684152" stroke-width="1.5"/>
+            <rect x="68" y="244" width="144" height="13" rx="4" fill="#1b0c14" stroke="#684152" stroke-width="1.4"/>
+            <!-- Engraved gold nameplate -->
+            <rect x="88" y="214" width="104" height="22" rx="4" fill="url(#goldRim)" stroke="#8a5406" stroke-width="1"/>
+            <text x="140" y="224" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#22101a" letter-spacing="0.6">SAI OLAMPIYA <tspan class="sai-year-text">2026</tspan></text>
+            <text x="140" y="233" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#4a2804" letter-spacing="1.1">OVERALL CHAMPION</text>
+            <!-- Sparkles -->
+            <g fill="#fff2b2">
+              <circle cx="74" cy="48" r="2.8"/><circle cx="212" cy="52" r="2.4"/><circle cx="48" cy="176" r="2"/><circle cx="232" cy="178" r="2.5"/><circle cx="192" cy="34" r="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div id="overviewChampionBanner" hidden></div>
+      <div class="stats-grid"><article class="stat-card"><span class="stat-icon">▦</span><small>PARTICIPATING DEPARTMENTS</small><strong>08</strong><span>All departments</span></article><article class="stat-card"><span class="stat-icon">⚽</span><small>GROUP SPORTS</small><strong id="statSportsCount">06</strong><span id="statSportsSub">Men's championship events</span></article><article class="stat-card"><span class="stat-icon">◷</span><small>TOURNAMENT FORMAT</small><strong>Knockout</strong><span>Quarter-final to final</span></article></div>
+      <div class="section-heading"><div><p class="eyebrow">CHAMPIONSHIP</p><h2>Featured Sports</h2></div><button class="text-btn" data-go="sports">View all sports →</button></div><div class="sports-grid compact-grid" id="featuredSports"></div>
+    </section>
+    <section id="departmentsView" class="view"><div class="section-heading"><div><p class="eyebrow">THE CONTENDERS</p><h2>Participating Departments</h2><p class="muted">Eight departments competing for the overall trophy.</p></div><button type="button" class="secondary-btn" id="editDepartmentsBtn" hidden>✎ Edit Team Names</button></div><div class="department-grid" id="departmentGrid"></div></section>
+    <section id="sportsView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR GAME · <span id="sportsDivisionLabel">MEN'S DIVISION</span></p><h2>Sports &amp; Events</h2><p class="muted" id="sportsDivisionNote">Select a sport to view its knockout bracket and enter match scores.</p></div></div>
+      <div class="sports-grid" id="allSports"></div>
+      <div class="athletics-panel">
+        <button class="athletics-toggle" id="athleticsToggle" type="button" aria-expanded="false">
+          <span class="athletics-toggle-icon">🏃</span>
+          <span><b>Athletics</b><small>10 Track &amp; Field events · Click to view events</small></span>
+          <span class="toggle-arrow">＋</span>
+        </button>
+        <div class="athletics-events" id="athleticsEvents" hidden>
+          <div class="athletics-events-header">
+            <div>
+              <b>Track &amp; Field Events</b>
+              <small>Select an event to view or enter 1st, 2nd and 3rd place results.</small>
+            </div>
+            <button type="button" class="athletics-exit-btn" id="exitAthleticsBtn">✕ Exit</button>
+          </div>
+          <div class="athletics-events-grid" id="athleticsEventsGrid"></div>
+        </div>
+      </div>
+      <div class="athletics-panel indoor-panel">
+        <button class="athletics-toggle" id="indoorToggle" type="button" aria-expanded="false">
+          <span class="athletics-toggle-icon indoor-toggle-icon">🎯</span>
+          <span><b>Indoor Games</b><small>4 Indoor events (Carrom, Chess, Shuttle Badminton, Table Tennis) · Click to view events</small></span>
+          <span class="toggle-arrow">＋</span>
+        </button>
+        <div class="athletics-events" id="indoorEvents" hidden>
+          <div class="athletics-events-header">
+            <div>
+              <b>Indoor Games Events</b>
+              <small>Select an event to view or enter 1st, 2nd and 3rd place results.</small>
+            </div>
+            <button type="button" class="athletics-exit-btn" id="exitIndoorBtn">✕ Exit</button>
+          </div>
+          <div class="athletics-events-grid" id="indoorEventsGrid"></div>
+        </div>
+      </div>
+    </section>
+    <section id="athleticsView" class="view">
+      <button class="back-btn" id="backToAthletics">← Back to Athletics Events</button>
+      <div class="section-heading athletics-title"><div><p class="eyebrow">TRACK &amp; FIELD RESULTS</p><h2 id="athleticsEventTitle">100m Running</h2><p class="muted">Select the department and enter the student who secured each position.</p></div></div>
+      <div class="athletics-points-summary"><div><b>🥇 1st Place</b><strong>5 points</strong></div><div><b>🥈 2nd Place</b><strong>3 points</strong></div><div><b>🥉 3rd Place</b><strong>1 point</strong></div></div>
+      <div class="athletics-entry-card" id="athleticsEntryCard"><h3>Enter Event Results</h3><p class="muted">Choose the department for each prize. The points are added to its overall total automatically.</p>
+        <div class="athletics-entry-row"><label>🥇 First Place <span>5 points</span></label><input id="athleticsFirstName" type="text" placeholder="Student name"><select id="athleticsFirstDept"><option value="">Select department</option></select></div>
+        <div class="athletics-entry-row"><label>🥈 Second Place <span>3 points</span></label><input id="athleticsSecondName" type="text" placeholder="Student name"><select id="athleticsSecondDept"><option value="">Select department</option></select></div>
+        <div class="athletics-entry-row"><label>🥉 Third Place <span>1 point</span></label><input id="athleticsThirdName" type="text" placeholder="Student name"><select id="athleticsThirdDept"><option value="">Select department</option></select></div>
+        <button class="primary-btn athletics-save" id="saveAthleticsResult">Save Event Results</button><p class="athletics-save-note" id="athleticsSaveNote">Saved results can be updated later by entering the new positions.</p>
+      </div>
+      <div class="athletics-entry-card athletics-current-results"><h3>Current Event Results</h3><div id="athleticsCurrentResults" class="athletics-current-list"><p class="muted">No results saved for this event yet.</p></div></div>
+    </section>
+    <section id="indoorView" class="view">
+      <button class="back-btn" id="backToIndoor">← Back to Indoor Games Events</button>
+      <div class="section-heading athletics-title"><div><p class="eyebrow">INDOOR GAMES RESULTS</p><h2 id="indoorEventTitle">Carrom</h2><p class="muted">Select the department and enter the student who secured each position.</p></div></div>
+      <div class="athletics-points-summary"><div><b>🥇 1st Place</b><strong>5 points</strong></div><div><b>🥈 2nd Place</b><strong>3 points</strong></div><div><b>🥉 3rd Place</b><strong>1 point</strong></div></div>
+      <div class="athletics-entry-card" id="indoorEntryCard"><h3>Enter Event Results</h3><p class="muted">Choose the department for each prize. The points are added to its overall total automatically.</p>
+        <div class="athletics-entry-row"><label>🥇 First Place <span>5 points</span></label><input id="indoorFirstName" type="text" placeholder="Student name"><select id="indoorFirstDept"><option value="">Select department</option></select></div>
+        <div class="athletics-entry-row"><label>🥈 Second Place <span>3 points</span></label><input id="indoorSecondName" type="text" placeholder="Student name"><select id="indoorSecondDept"><option value="">Select department</option></select></div>
+        <div class="athletics-entry-row"><label>🥉 Third Place <span>1 point</span></label><input id="indoorThirdName" type="text" placeholder="Student name"><select id="indoorThirdDept"><option value="">Select department</option></select></div>
+        <button class="primary-btn athletics-save" id="saveIndoorResult">Save Event Results</button><p class="athletics-save-note" id="indoorSaveNote">Saved results can be updated later by entering the new positions.</p>
+      </div>
+      <div class="athletics-entry-card athletics-current-results"><h3>Current Event Results</h3><div id="indoorCurrentResults" class="athletics-current-list"><p class="muted">No results saved for this event yet.</p></div></div>
+    </section>
+    <section id="tournamentView" class="view">
+      <button class="back-btn" id="backToSports">← Back to Sports</button>
+      <div class="tournament-heading"><div><p class="eyebrow">SAI OLAMPIYA <span class="sai-year-text">2026</span> · <span id="tournamentDivisionLabel">MEN'S DIVISION</span></p><h2 id="tournamentTitle">Volleyball</h2><p class="muted">Enter scores and save the result. The winner advances automatically.</p></div><span class="format-pill">8-TEAM KNOCKOUT</span></div>
+      <div class="tournament-mode-banner" id="tournamentModeBanner"></div>
+      <div class="schedule-editor-card" id="tournamentScheduleEditor" hidden></div>
+      <div class="bracket-scroll"><div class="bracket-grid"><section class="bracket-stage"><h3 class="stage-heading">QUARTER FINALS</h3><div class="round-column quarter-column" id="quarterFinals"></div></section><section class="bracket-stage"><h3 class="stage-heading">SEMI FINALS</h3><div class="round-column semi-column" id="semiFinals"></div></section><section class="bracket-stage"><h3 class="stage-heading">GRAND FINAL</h3><div class="round-column final-column" id="finalMatch"></div></section><aside class="bracket-stage champion-stage"><h3 class="stage-heading">CHAMPION</h3><div class="winner-column"><article class="winner-display"><div class="winner-trophy">🏆</div><small>TOURNAMENT CHAMPION</small><h2 id="championName">To be decided</h2><p id="championNote">Champion will appear here</p><div class="runner-display"><small>🥈 RUNNER-UP</small><h3 id="runnerUpName">To be decided</h3><p id="runnerUpNote">Runner-up will appear here</p></div></article></div></aside></div></div>
+      <div class="eliminated-panel"><h3>Eliminated Teams</h3><div id="eliminatedTeams" class="eliminated-list"><span class="muted">No teams eliminated yet.</span></div></div>
+    </section>
+    <section id="adminView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">CONTROL CENTER · <span id="adminDivisionLabel">MEN'S DIVISION</span></p><h2>Admin Dashboard</h2><p class="muted">Manage tournament scores, schedules, Athletics, and Indoor Games for the active division.</p></div></div>
+      <div class="admin-notice" id="adminNotice">You are viewing the dashboard as a student. Use Admin Login to enable result entry.</div>
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="admin-quick-grid">
+        <button class="admin-quick-card" data-admin-go="sports"><span>🏆</span><b>Manage Sports Results</b><small>Enter knockout match scores</small></button>
+        <button class="admin-quick-card" data-admin-go="sports" data-open-athletics="true"><span>🏃</span><b>Manage Athletics</b><small>Enter 1st, 2nd and 3rd places</small></button>
+        <button class="admin-quick-card" data-admin-go="sports" data-open-indoor="true"><span>🎯</span><b>Manage Indoor Games</b><small>Carrom, Chess, Badminton &amp; Table Tennis</small></button>
+        <button class="admin-quick-card" data-admin-go="notifications"><span>🔔</span><b>Notification Centre</b><small>Post venues, timings &amp; match notices</small></button>
+        <button class="admin-quick-card" data-admin-go="leaderboard"><span>📊</span><b>View Leaderboard</b><small>Check department points</small></button>
+        <button class="admin-quick-card" data-admin-go="results"><span>📋</span><b>Review Results</b><small>View saved match and event results</small></button>
+      </div>
+      <div class="admin-tools-card" id="adminYearCard">
+        <div class="admin-section-header">
+          <div><h3>Championship Season Year</h3><p class="muted">Change the active Sai Olampiya year (e.g. 2026, 2027) displayed across the entire website.</p></div>
+          <form class="admin-year-form" id="adminYearForm">
+            <div class="year-select-wrap">
+              <select id="adminActiveYearSelect" aria-label="Select Championship Year">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+              </select>
+              <span class="select-down-arrow" aria-hidden="true">▾</span>
+            </div>
+            <button type="submit" class="primary-btn compact-primary" id="saveYearBtn">Update Year</button>
+          </form>
+        </div>
+      </div>
+      <div class="admin-tools-card" id="adminTeamsCard">
+        <div class="admin-section-header">
+          <div><h3>Team &amp; Department Names</h3><p class="muted">Customize the 8 participating team names (e.g. Royal Mech, Mech King) and short badges across all sports and leaderboards.</p></div>
+          <div class="admin-tools-actions">
+            <button type="button" class="secondary-btn" id="resetTeamsBtn">↺ Reset Defaults</button>
+            <button type="button" class="primary-btn compact-primary" id="saveTeamsBtn">Save Team Names</button>
+          </div>
+        </div>
+        <div class="admin-teams-grid" id="adminTeamsGrid"></div>
+      </div>
+      <div class="admin-tools-card" id="adminScheduleCard">
+        <div class="admin-section-header">
+          <div><h3>Group Event Match Schedules</h3><p class="muted">Choose which department faces which opponent in the Quarter Finals for each of the six group sports.</p></div>
+          <div class="admin-schedule-sport-wrap">
+            <label for="adminScheduleSport">Sport</label>
+            <select id="adminScheduleSport"></select>
+          </div>
+        </div>
+        <div id="adminScheduleEditor" class="admin-schedule-body"></div>
+      </div>
+      <div class="admin-tools-card" id="adminPasswordCard">
+        <div class="admin-section-header">
+          <div><h3>Admin Password</h3><p class="muted">Update your Supabase Admin account password (minimum 6 characters).</p></div>
+        </div>
+        <form class="admin-password-form" id="adminPasswordForm">
+          <input type="password" id="newAdminPassword" placeholder="New password (min 6 characters)" minlength="6" autocomplete="new-password" required>
+          <input type="password" id="confirmAdminPassword" placeholder="Confirm new password" minlength="6" autocomplete="new-password" required>
+          <button type="submit" class="primary-btn compact-primary">Update Password</button>
+        </form>
+      </div>
+      <div class="admin-tools-card">
+        <div><h3>Data management</h3><p class="muted">Download a backup or restore a previous tracker backup.</p></div>
+        <div class="admin-tools-actions">
+          <button type="button" class="secondary-btn" id="exportDataBtn">↓ Export backup</button>
+          <button type="button" class="secondary-btn" id="importDataBtn">↑ Import backup</button>
+          <input type="file" id="importDataFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <p class="admin-security-note">Cloud Sync Active: Scores, schedules, team names, and notices are backed by Supabase Postgres with Row-Level Security. Students have read-only access; writes require a verified Supabase Admin session.</p>
+    </section>
+    <section id="resultsView" class="view"><div class="section-heading"><div><p class="eyebrow">CHAMPIONSHIP RESULTS · <span id="resultsDivisionLabel">MEN'S DIVISION</span></p><h2>Saved Results</h2><p class="muted">Group sports winners and runners-up are shown first, followed by Athletics and Indoor Games podiums.</p></div></div><div id="resultsList" class="results-list"></div></section>
+    <section id="leaderboardView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">RACE FOR THE TROPHY</p><h2>Department Leaderboard</h2><p class="muted">Sports: 10 points for a champion, 5 for a runner-up. Athletics &amp; Indoor Games: 5, 3 and 1 points for first, second and third.</p></div></div>
+      <div class="leaderboard-scope-bar" id="leaderboardScopeBar">
+        <button type="button" class="notif-filter-btn active" data-lb-scope="men">👨 Men's Standings</button>
+        <button type="button" class="notif-filter-btn" data-lb-scope="women">👩 Women's Standings</button>
+        <button type="button" class="notif-filter-btn" data-lb-scope="overall">🏆 Combined Overall</button>
+      </div>
+      <div id="leaderboardChampionBanner"></div>
+      <div id="leaderboardList" class="leaderboard-list"></div>
+      <section class="past-champions-card" id="pastChampionsCard">
+        <div class="past-champions-header">
+          <div>
+            <p class="eyebrow">HALL OF FAME · SINCE 2023</p>
+            <h3>Previous Years Champions</h3>
+            <p class="muted">Choose a year from the dropdown to view past Sai Olampiya winners.</p>
+          </div>
+          <div class="past-year-controls">
+            <div class="year-select-wrap">
+              <select id="pastChampionYearSelect" aria-label="Select previous championship year"></select>
+              <span class="select-down-arrow" aria-hidden="true">▾</span>
+            </div>
+            <button type="button" class="secondary-btn" id="togglePastEditBtn" hidden>✎ Edit Year</button>
+          </div>
+        </div>
+        <div id="pastChampionDisplay" class="past-champion-display"></div>
+        <form id="pastChampionForm" class="past-champion-form" hidden>
+          <h4>Update Champions Record (<span id="pastEditYearLabel">2023</span>)</h4>
+          <div class="past-form-grid">
+            <div class="notif-field"><label for="pastOverallInput">Overall Champion</label><input type="text" id="pastOverallInput" placeholder="e.g. CSE Ignites" maxlength="50" required></div>
+            <div class="notif-field"><label for="pastRunnerInput">Overall Runner-Up</label><input type="text" id="pastRunnerInput" placeholder="e.g. MECH Warriors" maxlength="50"></div>
+            <div class="notif-field"><label for="pastMenInput">Men's Division Champion</label><input type="text" id="pastMenInput" placeholder="e.g. CSE Ignites" maxlength="50"></div>
+            <div class="notif-field"><label for="pastWomenInput">Women's Division Champion</label><input type="text" id="pastWomenInput" placeholder="e.g. ECE Hunters" maxlength="50"></div>
+            <div class="notif-field notif-span-2"><label for="pastNotesInput">Highlights / Notes</label><input type="text" id="pastNotesInput" placeholder="e.g. Overall 68 pts · Won Cricket, Football & Athletics" maxlength="140"></div>
+          </div>
+          <div class="past-form-actions">
+            <button type="button" class="secondary-btn" id="cancelPastEditBtn">Cancel</button>
+            <button type="button" class="secondary-btn" id="fillCurrentChampionsBtn">Use Active Year Standings</button>
+            <button type="submit" class="primary-btn compact-primary">Save Year Record</button>
+          </div>
+        </form>
+      </section>
+    </section>
+    <section id="notificationsView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">SAI OLAMPIYA <span class="sai-year-text">2026</span> · LIVE UPDATES</p><h2>Notification Centre</h2><p class="muted">Official match schedules, ground/court venues, reporting timings, and campus announcements.</p></div></div>
+      <div class="notif-compose-card" id="notifComposeCard" hidden>
+        <div class="notif-compose-head">
+          <h3 id="notifFormTitle">Post Match Schedule / Announcement</h3>
+          <small>Published notices appear immediately for all students and admins.</small>
+        </div>
+        <form id="notifForm" class="notif-form">
+          <input type="hidden" id="notifEditId" value="">
+          <div class="notif-form-grid">
+            <div class="notif-field notif-span-2">
+              <label for="notifTitle">Match / Notice Title</label>
+              <input type="text" id="notifTitle" placeholder="e.g. Cricket Quarter Final 1 — CSE vs AIML" maxlength="90" required>
+            </div>
+            <div class="notif-field">
+              <label for="notifSport">Sport / Category</label>
+              <select id="notifSport">
+                <option value="General">All / General</option>
+                <option value="Volleyball">Volleyball</option>
+                <option value="Kabaddi">Kabaddi</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Throw Ball">Throw Ball</option>
+                <option value="Kho-Kho">Kho-Kho</option>
+                <option value="Football">Football</option>
+                <option value="Tug of War">Tug of War</option>
+                <option value="Athletics">Athletics</option>
+                <option value="Indoor Games">Indoor Games</option>
+              </select>
+            </div>
+            <div class="notif-field">
+              <label for="notifDivision">Division</label>
+              <select id="notifDivision">
+                <option value="Both">Both (Men &amp; Women)</option>
+                <option value="Men">Men's Division</option>
+                <option value="Women">Women's Division</option>
+              </select>
+            </div>
+            <div class="notif-field">
+              <label for="notifType">Notice Type</label>
+              <select id="notifType">
+                <option value="Schedule">Schedule</option>
+                <option value="Venue Change">Venue Change</option>
+                <option value="Urgent">Urgent</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="notif-field">
+              <label for="notifVenue">Venue / Ground / Court</label>
+              <input type="text" id="notifVenue" placeholder="e.g. Main Cricket Ground / Auditorium" maxlength="60">
+            </div>
+            <div class="notif-field">
+              <label for="notifTiming">Date &amp; Timing</label>
+              <input type="text" id="notifTiming" placeholder="e.g. 12 Dec 2026 · 10:30 AM" maxlength="60">
+            </div>
+            <div class="notif-field notif-span-2">
+              <label for="notifMessage">Details / Instructions</label>
+              <textarea id="notifMessage" rows="3" placeholder="e.g. All players must report 20 minutes before match time with college ID card." maxlength="400"></textarea>
+            </div>
+          </div>
+          <div class="notif-form-footer">
+            <label class="notif-pin-check"><input type="checkbox" id="notifPinned"> Pin this notice to the top</label>
+            <div class="notif-form-actions">
+              <button type="button" class="secondary-btn" id="notifCancelEditBtn" hidden>Cancel Edit</button>
+              <button type="submit" class="primary-btn compact-primary" id="notifSubmitBtn">Publish Notice</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="notif-filter-bar" id="notifFilterBar">
+        <button type="button" class="notif-filter-btn active" data-notif-filter="All">All</button>
+        <button type="button" class="notif-filter-btn" data-notif-filter="Schedule">Schedule</button>
+        <button type="button" class="notif-filter-btn" data-notif-filter="Venue Change">Venue Change</button>
+        <button type="button" class="notif-filter-btn" data-notif-filter="Urgent">Urgent</button>
+        <button type="button" class="notif-filter-btn" data-notif-filter="General">General</button>
+      </div>
+      <div id="notificationsList" class="notifications-list"></div>
+    </section>
+    <footer>Campus Championship Tracker <span>•</span> Sai Olampiya <span class="sai-year-text">2026</span></footer>
+  </main>
+  <div class="auth-overlay" id="authOverlay" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authCardTitle">
+      <div class="auth-brand">
+        <span class="auth-trophy" aria-hidden="true">🏆</span>
+        <div>
+          <p class="eyebrow light">SRI SAIRAM COLLEGE OF ENGINEERING · SAI OLAMPIYA</p>
+          <h2 id="authCardTitle">Sai Olampiya <span class="sai-year-text">2026</span></h2>
+        </div>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="student" role="tab" aria-selected="true">🎓 Student Login</button>
+        <button type="button" class="auth-tab" data-auth-tab="admin" role="tab" aria-selected="false">🔐 Admin Login</button>
+      </div>
+      <form class="auth-form" id="studentAuthForm">
+        <p class="auth-info">Sign in as a student to view live scores, knockout brackets, winners, Athletics podiums, and the leaderboard. Editing is restricted.</p>
+        <div class="auth-field">
+          <label for="studentNameInput">Student Name</label>
+          <input type="text" id="studentNameInput" placeholder="Enter your name" maxlength="40" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="studentUsnInput">USN / Roll Number <small>(optional)</small></label>
+          <input type="text" id="studentUsnInput" placeholder="e.g. 1SS23CS001" maxlength="24" autocomplete="off">
+        </div>
+        <p class="auth-error" id="studentAuthError" hidden></p>
+        <div class="auth-actions">
+          <button type="submit" class="primary-btn auth-submit">Sign In as Student (View Only)</button>
+        </div>
+      </form>
+      <form class="auth-form" id="adminAuthForm" hidden>
+        <p class="auth-info">Administrator access uses Supabase Auth. Enter your admin email and password to manage scores, team names, and schedules.</p>
+        <div class="auth-field">
+          <label for="adminEmailInput">Admin Email</label>
+          <input type="email" id="adminEmailInput" placeholder="admin@sairam.edu.in" autocomplete="email" required>
+        </div>
+        <div class="auth-field">
+          <label for="adminPasswordInput">Admin Password</label>
+          <div class="auth-password-wrap">
+            <input type="password" id="adminPasswordInput" placeholder="Enter admin password" autocomplete="current-password" required>
+            <button type="button" class="auth-eye-btn" id="togglePasswordVis" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="auth-error" id="adminAuthError" hidden></p>
+        <div class="auth-actions">
+          <button type="button" class="secondary-btn" id="authCancelBtn" hidden>Back to Student View</button>
+          <button type="submit" class="primary-btn auth-submit" id="adminAuthSubmitBtn">Unlock Admin Controls</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body></html>
